@@ -1,0 +1,13 @@
+version: 1
+sources:
+  swift-library:
+    url: https://github.com/swift-library/.github
+    requirement: {branch: master}
+    subpath: .agent
+components:
+  - kind: instructions
+    agents: [claude-code, codex]
+    sections:
+      - {name: guide}
+      - {name: shared/swift-package-route, source: swift-library}
+      - {name: shared/code-review-rules, source: swift-library}
