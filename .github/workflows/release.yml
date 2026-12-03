@@ -7,13 +7,13 @@ permissions:
   actions: read
 jobs:
   validate:
-    uses: swift-library/github-workflows/.github/workflows/swift-package.yml@bfefb3396d2a9ed892cf5e72054a3e2a9ad10f11
+    uses: swift-library/github-workflows/.github/workflows/swift-package.yml@9295c85464431165234e1e0d25e0b1d710d8e4e2
   release:
     needs: validate
     permissions:
       contents: write
       actions: read
-    uses: swift-library/github-workflows/.github/workflows/swift-package-release.yml@bfefb3396d2a9ed892cf5e72054a3e2a9ad10f11
+    uses: swift-library/github-workflows/.github/workflows/swift-package-release.yml@9295c85464431165234e1e0d25e0b1d710d8e4e2
     with:
       tag: ${{ github.ref_name }}
       accepted_commit: ${{ github.sha }}
